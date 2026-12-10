@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volcano Simulator</title>
+
+<style>
+    body {
+        background-color: #87CEEB;
+        color: #450018;
+        font-family: Georgia, serif;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .container {
+        background-color: #F2D0B5;
+        border: 4px solid #450018;
+        border-radius: 15px;
+        max-width: 650px;
+        margin: 20px auto;
+        padding: 25px;
+    }
+
+    select, button {
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 2px solid #450018;
+        margin: 10px;
+    }
+
+    input[type="range"] {
+        width: 80%;
+        accent-color: #800020;
+    }
+
+    button {
+        background-color: #800020;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #A52A2A;
+    }
+
+    .result {
+        background-color: #FFF4E6;
+        border: 2px solid #450018;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 20px;
+        display: none;
+    }
+
+    .volcano {
+        font-size: 75px;
+        margin: 10px;
+    }
+
+    .fact {
+        font-style: italic;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🌋 Volcano Simulator 🌋</h1>
+
+<p>Build your volcano and see what happens when it erupts!</p>
+
+<div class="container">
+
+    <h2>Customize Your Volcano</h2>
+
+    <label for="type"><b>Choose Your Volcano:</b></label>
+    <br>
+
+    <select id="type">
+        <option value="shield">Shield Volcano</option>
+        <option value="composite">Composite Volcano</option>
+        <option value="cinder">Cinder Cone Volcano</option>
+    </select>
+
+    <h3>Magma Amount: <span id="magmaValue">50</span>%</h3>
+    <input type="range" id="magma" min="0" max="100" value="50">
+
+    <h3>Underground Pressure: <span id="pressureValue">50</span>%</h3>
+    <input type="range" id="pressure" min="0" max="100" value="50">
+
+    <br><br>
+
+    <button onclick="erupt()">🌋 Erupt Volcano!</button>
+
+    <div class="result" id="result">
+
+        <div class="volcano">🌋</div>
+
+        <h2 id="eruptionTitle"></h2>
+
+        <h3 id="intensity"></h3>
+
+        <p id="description"></p>
+
+        <p class="fact" id="fact"></p>
+
+        <button onclick="resetSimulator()">Try Again</button>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Update slider values
+    const magma = document.getElementById("magma");
+    const pressure = document.getElementById("pressure");
+
+    magma.oninput = function() {
+        document.getElementById("magmaValue").textContent = this.value;
+    };
+
+    pressure.oninput = function() {
+        document.getElementById("pressureValue").textContent = this.value;
+    };
+
+    // Run volcano simulation
+    function erupt() {
+
+        let type = document.getElementById("type").value;
+        let m = Number(magma.value);
+        let p = Number(pressure.value);
+
+        let result = document.getElementById("result");
+        let title = document.getElementById("eruptionTitle");
+        let intensity = document.getElementById("intensity");
+        let description = document.getElementById("description");
+        let fact = document.getElementById("fact");
+
+        // Calculate eruption intensity
+        let score = (p * 0.6) + (m * 0.4);
+
+        let level;
+
+        if (score < 30) {
+            level = "Low Intensity";
+        } else if (score < 65) {
+            level = "Moderate Intensity";
+        } else {
+            level = "High Intensity";
+        }
+
+        // Volcano-specific eruption descriptions
+        if (type === "shield") {
+
+            title.textContent = "Shield Volcano Eruption!";
+            description.textContent =
+                "Your volcano produces flowing lava that spreads across the surrounding land. Shield volcanoes usually have less explosive eruptions because their lava is relatively fluid.";
+
+            fact.textContent =
+                "Fun Fact: Mauna Loa in Hawaii is one of the world's largest active shield volcanoes.";
+
+        } else if (type === "composite") {
+
+            title.textContent = "Composite Volcano Eruption!";
+            description.textContent =
+                "Your volcano can produce thick lava, ash, and volcanic gases. Composite volcanoes can have powerful explosive eruptions.";
+
+            fact.textContent =
+                "Fun Fact: Mount St. Helens is an example of a composite volcano.";
+
+        } else {
+
+            title.textContent = "Cinder Cone Volcano Eruption!";
+            description.textContent =
+                "Your volcano launches volcanic fragments, ash, and cinders into the air. Cinder cones are usually smaller than other major volcano types.";
+
+            fact.textContent =
+                "Fun Fact: Cinder cone volcanoes often form from material thrown into the air during eruptions.";
+
+        }
+
+        // Add results based on the pressure and magma
+        if (score >= 65) {
+            description.textContent +=
+                " Your settings indicate a particularly energetic eruption with significant volcanic activity.";
+        } else if (score < 30) {
+            description.textContent +=
+                " Your settings indicate a relatively quiet eruption with less volcanic activity.";
+        }
+
+        intensity.textContent = "Eruption Level: " + level;
+
+        result.style.display = "block";
+
+        result.scrollIntoView({ behavior: "smooth" });
+
+    }
+
+    // Reset the simulator
+    function resetSimulator() {
+
+        magma.value = 50;
+        pressure.value = 50;
+
+        document.getElementById("magmaValue").textContent = 50;
+        document.getElementById("pressureValue").textContent = 50;
+
+        document.getElementById("result").style.display = "none";
+
+    }
+
+</script>
+
+</body>
+</html>
