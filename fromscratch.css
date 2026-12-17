@@ -1,0 +1,29 @@
+body{
+    background-color: lightskyblue;
+}
+body {
+    color: #3B0014;
+}
+body {
+    font-family: Georgia, serif;
+}
+.intro-box {
+    background-color: #F5E6D3;
+    padding: 20px;
+    margin: 15px;
+    border: 2px solid #3B0014;
+}
+
+.types-box {
+    background-color: #E8D5C4;
+    padding: 20px;
+    margin: 15px;
+    border: 2px solid #3B0014;
+}
+
+.eruption-box {
+    background-color: #F2D0B5;
+    padding: 20px;
+    margin: 15px;
+    border: 2px solid #3B0014;
+}
